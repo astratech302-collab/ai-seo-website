@@ -10,7 +10,7 @@ import Footer from "@/components/layout/Footer";
 import JsonLd from "@/components/seo/JsonLd";
 import ScrollToTop from "@/components/util/ScrollToTop";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
-import { SITE_URL, AI_SEO_ENABLED, ORG_DESCRIPTION } from "@/config/site";
+import { SITE_URL, AI_SEO_ENABLED, ORG_DESCRIPTION, GEOBUILD_SCRIPT_URL } from "@/config/site";
 
 const geist = Geist({
   variable: "--font-sans",
@@ -43,6 +43,10 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geist.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        {/* Geobuild experiments. First in the head so it asks early; `async` keeps the page from waiting on it. */}
+        {GEOBUILD_SCRIPT_URL && <script async src={GEOBUILD_SCRIPT_URL} />}
+      </head>
       <body className="min-h-full flex flex-col">
         {/* Site-wide structured data (present on every page). Per-page types are
             added by the individual pages. */}

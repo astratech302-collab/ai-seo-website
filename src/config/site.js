@@ -1,6 +1,11 @@
 // Site-wide configuration constants.
 export const CALENDLY_URL = "https://calendly.com/karan-geobuild/30min";
 export const SITE_URL = "https://geobuild.in";
+// Runs Geobuild experiments on this site. The address comes from the dashboard (an experiment › Behind the scenes ›
+// Add to your website); its key is public.
+export const GEOBUILD_SCRIPT_URL =
+  process.env.NEXT_PUBLIC_GEOBUILD_SCRIPT_URL ||
+  "https://api.geobuild.in/sdk/geobuild.js?key=gb_50d2ab1e20677595ee6a2982ba659baa";
 export const API_URL = "https://api.geobuild.in";
 export const MIXPANEL_TOKEN = "78d6e5098285835fec99e824591d1775";
 export const FAQS_JSON_URL =
