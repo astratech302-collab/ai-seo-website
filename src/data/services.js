@@ -338,11 +338,12 @@ export const ALL_SERVICES = [
 
 // While AI_SEO_ENABLED is false only these are live; the rest stay in ALL_SERVICES but are
 // hidden from nav, sitemap and routes.
-const LIVE_SERVICES = ["answer-engine-optimization", "conversion-rate-optimization"];
+// Listed in display order (header, mobile menu, footer).
+const LIVE_SERVICES = ["conversion-rate-optimization", "answer-engine-optimization"];
 
 export const SERVICES = AI_SEO_ENABLED
   ? ALL_SERVICES
-  : ALL_SERVICES.filter((s) => LIVE_SERVICES.includes(s.slug));
+  : LIVE_SERVICES.map((slug) => ALL_SERVICES.find((s) => s.slug === slug));
 
 export function getService(slug) {
   return SERVICES.find((s) => s.slug === slug) || null;

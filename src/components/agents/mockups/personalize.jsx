@@ -5,43 +5,11 @@ import { NEEDS, PRODUCTS, TAG_LABELS } from "@/data/onsite";
 import { sortForNeed, matchedTags } from "@/lib/collectionSort";
 
 /**
- * Storefront mockups (intent -> 1:1 sort), built from the shared dash kit.
+ * Storefront mockups (1:1 sort -> A/B test), built from the shared dash kit.
  * The store, shopper and numbers are fictional.
  */
 
-/* 0 — Capture visitor intent */
-function IntentMock() {
-  const signals = [
-    { k: "Searched", v: "15 inch laptop backpack" },
-    { k: "Product viewed", v: "Metro Slim ×3" },
-    { k: "Time on page", v: "2m 10s" },
-    { k: "Came from", v: "Instagram ad" },
-    { k: "Filter", v: "Fits 15″ laptop" },
-  ];
-  return (
-    <MockStage>
-      <div className="dash-card">
-        <TopHead title="Live visitor" meta="yourstore.com · Backpacks" right={<Chip tone="green">● Live</Chip>} />
-        <div className="dash-table">
-          {signals.map((s) => (
-            <div className="dash-tr hp-row" key={s.k}>
-              <span className="dash-td-muted">{s.k}</span>
-              <span className="dash-td-title hp-val">
-                {s.v}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="dash-float" style={{ right: -14, bottom: -16, width: 176 }}>
-        <span className="dash-eyebrow">Captured</span>
-        <p style={{ fontSize: 12, color: "var(--d-text2)", marginTop: 6 }}>Searches, filters, views and source, as they happen.</p>
-      </div>
-    </MockStage>
-  );
-}
-
-/* 1 — Sort the collection for this session */
+/* Sort the collection for this session */
 function SessionSortMock() {
   const need = NEEDS[0];
   const top = sortForNeed(PRODUCTS, need).slice(0, 4);
@@ -69,13 +37,43 @@ function SessionSortMock() {
   );
 }
 
+/* A/B test: original against a new version */
+function ExperimentMock() {
+  const versions = [
+    { name: "Original", desc: "Your current page: “Add to cart”, no review bar", share: "50% of traffic", rate: "3.1%" },
+    { name: "Version B", desc: "Review bar at the top, button says “Add to bag”", share: "50% of traffic", rate: "3.6%", won: true },
+  ];
+  return (
+    <MockStage>
+      <div className="dash-card">
+        <TopHead title="Product page test" meta="yourstore.com · Metro Slim" right={<Chip tone="green">● Running</Chip>} />
+        <div className="dash-table">
+          {versions.map((v) => (
+            <div className="dash-tr hp-test" key={v.name}>
+              <span>
+                <span className="dash-td-title">{v.name}</span>
+                <span className="dash-td-muted hp-desc">{v.desc}</span>
+              </span>
+              <span className="dash-td-muted">{v.share}</span>
+              <span className="dash-td-title">{v.rate}</span>
+              {v.won ? <Chip tone="orange">Winner</Chip> : <span />}
+            </div>
+          ))}
+        </div>
+        <p className="hp-next">Next step: keep Version B for every shopper.</p>
+      </div>
+    </MockStage>
+  );
+}
+
 export function HyperMockStyles() {
   return (
     <>
       <AdLandingMockStyles />
       <style>{`
-        .hp-row { grid-template-columns: 1fr auto; }
-        .hp-val { display: inline-flex; align-items: center; gap: 10px; justify-content: flex-end; }
+        .hp-test { grid-template-columns: minmax(0, 1fr) auto auto 64px; }
+        .hp-desc { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 400; line-height: 1.4; }
+        .hp-next { font-size: 12px; color: var(--d-text2); padding: 12px 14px; }
         .hp-sort { grid-template-columns: 14px 36px 1fr auto; }
         .hp-sort img { width: 36px; height: 45px; object-fit: cover; border-radius: 6px; }
       `}</style>
@@ -83,4 +81,4 @@ export function HyperMockStyles() {
   );
 }
 
-export { IntentMock, SessionSortMock };
+export { SessionSortMock, ExperimentMock };

@@ -90,12 +90,12 @@ export const STOREFRONT_PRODUCT = {
   name: "Self-improving storefront",
   features: [
     {
-      title: "We capture each shopper's intent",
-      desc: "Searches, filters, views and source, as they happen.",
-      body: "We watch how every shopper behaves on your Shopify store: what they search and filter, which products they view, how long they stay and where they came from.",
+      title: "We match each audience to its landing page",
+      desc: "The right audience, on the right page.",
+      body: "For visitors who arrive from ads, we match each audience to a landing page built for that ad and channel, so the page continues the promise they clicked.",
       why: [
-        "You see intent, not just page views",
-        "Works for every visitor, from the first click",
+        "Visitors land on a page that continues the ad",
+        "Conversion rates increase by up to 40% for customers",
       ],
     },
     {
@@ -108,12 +108,12 @@ export const STOREFRONT_PRODUCT = {
       ],
     },
     {
-      title: "We match each audience to its landing page",
-      desc: "The right audience, on the right page.",
-      body: "For visitors who arrive from ads, we match each audience to a landing page built for that ad and channel, so the page continues the promise they clicked.",
+      title: "You test changes without a developer",
+      desc: "A/B tests on your store, from idea to winner.",
+      body: "Pick a page, describe your change in a simple prompt and launch. Geobuild splits traffic between the original and the new version, shows which one wins, and you keep it.",
       why: [
-        "Visitors land on a page that continues the ad",
-        "Conversion rates increase by up to 40% for customers",
+        "No waiting in a developer's queue",
+        "A change stays only when the numbers back it",
       ],
     },
   ],

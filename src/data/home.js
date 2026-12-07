@@ -1,6 +1,7 @@
 // Homepage copy for the intro statement and capability cards. Edit here, not in components.
 import { ADS_PATH } from "@/data/cro";
 import { ONSITE_PATH } from "@/data/onsite";
+import { EXPERIMENTS_PATH } from "@/data/experiments";
 
 export const INTRO = {
   link: "Introducing Geobuild",
@@ -21,13 +22,13 @@ export const CAPABILITIES = {
   title: "Every visit, shaped around the shopper.",
   cards: [
     {
-      key: "intent",
+      key: "ads",
       tone: "blue",
-      bubble: "What is this shopper looking for?",
-      title: "Real-time intent",
-      body: "Searches, filters, views and traffic source show what each shopper needs in this session.",
-      href: "#how-it-works",
-      event: "link_clicked/real_time_intent_card_home",
+      bubble: "Send this audience to the right page",
+      title: "Audience-matched landing pages",
+      body: "Each ad audience lands on a page that continues the promise the ad made.",
+      href: ADS_PATH,
+      event: "link_clicked/ad_to_landing_card_home",
     },
     {
       key: "sort",
@@ -39,13 +40,13 @@ export const CAPABILITIES = {
       event: "link_clicked/onsite_discovery_card_home",
     },
     {
-      key: "ads",
+      key: "experiments",
       tone: "mint",
-      bubble: "Send this audience to the right page",
-      title: "Audience-matched landing pages",
-      body: "Each ad audience lands on a page that continues the promise the ad made.",
-      href: ADS_PATH,
-      event: "link_clicked/ad_to_landing_card_home",
+      bubble: "Which version sells more?",
+      title: "Experimentation",
+      body: "Change your store with a simple prompt, A/B test it and keep what wins.",
+      href: EXPERIMENTS_PATH,
+      event: "link_clicked/experiments_card_home",
     },
   ],
 };

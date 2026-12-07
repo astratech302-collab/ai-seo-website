@@ -3,7 +3,7 @@ import HeroCro from "@/components/sections/HeroCro";
 import IntroStatement from "@/components/sections/IntroStatement";
 import CapabilityCards from "@/components/sections/CapabilityCards";
 import OnsiteSection from "@/components/sections/OnsiteSection";
-import GrowthCards from "@/components/sections/GrowthCards";
+import ExperimentSection from "@/components/sections/ExperimentSection";
 import HumanLoop from "@/components/sections/HumanLoop";
 import SystemSection from "@/components/sections/SystemSection";
 import ManualVsAgents from "@/components/sections/ManualVsAgents";
@@ -73,8 +73,8 @@ export default async function Home() {
             <div className="frame-rule">
               <ChannelShowcase data={CHANNELS} />
             </div>
-            <div className="frame-rule" style={{ marginTop: 72 }}>
-              <GrowthCards />
+            <div className="frame-rule">
+              <ExperimentSection />
             </div>
           </div>
         </>

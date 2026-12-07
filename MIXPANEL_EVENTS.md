@@ -56,6 +56,7 @@ initializes in production builds only).
 | Home capability card: Onsite Discovery | `link_clicked/onsite_discovery_card_home` | – |
 | Home capability card: Ad-to-Landing | `link_clicked/ad_to_landing_card_home` | – |
 | Home Onsite Discovery eyebrow | `link_clicked/onsite_discovery_eyebrow_home` | – |
+| Home Experimentation eyebrow | `link_clicked/experiments_eyebrow_home` | – |
 | Collection sorter need pill (commute, hiking, campus, budget) | `tab_switched/need_{need}_collection_sorter_{home|page}` | – |
 | Onsite Discovery hero CTA | `button_clicked/book_demo_hero_onsite_discovery` | – |
 | Header nav | `link_clicked/pricing_header` | – |
@@ -63,6 +64,7 @@ initializes in production builds only).
 | Header menu trigger (product, services) | `button_clicked/{menu}_menu_header` | – |
 | Product menu | `link_clicked/onsite_discovery_product_menu_header` | – |
 | Product menu | `link_clicked/ad_to_landing_product_menu_header` | – |
+| Product menu: Experimentation | `link_clicked/experiments_product_menu_header` | – |
 | Services menu item | `link_clicked/{service}_services_menu_header` | – |
 | Header CTA | `button_clicked/book_demo_header` | – |
 | Mobile menu icon | `button_clicked/menu_icon_header` | – |
@@ -70,10 +72,9 @@ initializes in production builds only).
 | Mobile drawer accordion | `button_clicked/{section}_section_mobile_menu` | – |
 | Mobile drawer CTA | `button_clicked/book_demo_mobile_menu` | – |
 | Footer column link | `link_clicked/{label}_footer` | – |
-| Home capability card: real-time intent | `link_clicked/real_time_intent_card_home` | – |
+| Home capability card: Experimentation | `link_clicked/experiments_card_home` | – |
 | Home hero store URL field submit (arrow button or Enter) | `form_submitted/store_url_hero` | `has_url` |
 | Product menu: AI Visibility, Catalog Enrichment | `link_clicked/{ai_visibility\|catalog_enrichment}_product_menu_header` | – |
-| Home growth cards | `link_clicked/{ai_visibility\|catalog_enrichment}_growth_card_home` | – |
 | Header nav: Blog | `link_clicked/blog_header` | – |
 | Mobile drawer: Pricing, Blog | `link_clicked/{pricing\|blog}_mobile_menu` | – |
 | Mobile drawer: Case studies | `link_clicked/case_studies_mobile_menu` | – |

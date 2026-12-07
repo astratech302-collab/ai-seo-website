@@ -5,19 +5,16 @@ import { MockStage, KitStyles } from "@/components/agents/mockups/kit";
 import { NEEDS, PRODUCTS } from "@/data/onsite";
 import { sortForNeed } from "@/lib/collectionSort";
 
-const SIGNALS = [
-  { k: "Searched", v: "laptop backpack" },
-  { k: "Viewed", v: "Metro Slim ×3" },
-  { k: "Time on page", v: "2m 10s" },
-  { k: "Came from", v: "Instagram ad" },
+const STEPS = ["Match the landing page", "Sort 1:1", "Test what wins"];
+const VERSIONS = [
+  { name: "Original", rate: "3.1%" },
+  { name: "Version B", rate: "3.6%", won: true },
 ];
-
-const STEPS = ["Read intent", "Sort 1:1", "Match the landing page"];
 const TOP = sortForNeed(PRODUCTS, NEEDS[0]).slice(0, 3);
 
 /**
- * Hero visual: shopper intent -> collection sorted for this session -> audience matched
- * to its landing page. Cycles through the three steps. Store and shopper are fictional.
+ * Hero visual: audience matched to its landing page -> collection sorted for this session ->
+ * A/B test. Cycles through the three steps. Store, shopper and numbers are fictional.
  */
 export default function FunnelMock() {
   const [step, setStep] = useState(0);
@@ -42,15 +39,17 @@ export default function FunnelMock() {
             <div className="fn-head">
               <span className="fn-num">1</span>
               <span className="fn-title">{STEPS[0]}</span>
-              <span className="fn-tag">Live shopper</span>
             </div>
-            <div className="fn-signals">
-              {SIGNALS.map((s) => (
-                <div key={s.k} className="fn-sig">
-                  <span className="fn-sig-k">{s.k}</span>
-                  <span className="fn-sig-v">{s.v}</span>
-                </div>
-              ))}
+            <span className="fn-audience">Audience: commuters from Instagram</span>
+            <div className="fn-page">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={TOP[0].image} alt="" width="360" height="450" />
+              <div className="fn-page-col">
+                <b>Your commute, carried well</b>
+                <span className="fn-line" style={{ width: "80%" }} />
+                <span className="fn-line" style={{ width: "55%" }} />
+                <span className="fn-btn">Shop laptop packs</span>
+              </div>
             </div>
           </div>
 
@@ -79,17 +78,20 @@ export default function FunnelMock() {
             <div className="fn-head">
               <span className="fn-num">3</span>
               <span className="fn-title">{STEPS[2]}</span>
+              <span className="fn-tag">A/B test</span>
             </div>
-            <span className="fn-audience">Audience: commuters from Instagram</span>
-            <div className="fn-page">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={TOP[0].image} alt="" width="360" height="450" />
-              <div className="fn-page-col">
-                <b>Your commute, carried well</b>
-                <span className="fn-line" style={{ width: "80%" }} />
-                <span className="fn-line" style={{ width: "55%" }} />
-                <span className="fn-btn">Shop laptop packs</span>
+            <div className="fn-tests">
+              <div className="fn-prompt">
+                <span>Your prompt</span>
+                “Add a review bar at the top”
               </div>
+              {VERSIONS.map((v) => (
+                <div key={v.name} className={`fn-sig${v.won ? " is-won" : ""}`}>
+                  <span className="fn-sig-k">{v.name}</span>
+                  {v.won && <span className="fn-won">✓ Winner</span>}
+                  <span className="fn-sig-v">{v.rate}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -100,9 +102,8 @@ export default function FunnelMock() {
         .fn-step {
           background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
           padding: 14px 16px; box-shadow: var(--shadow-sm);
-          opacity: .45; transition: opacity .4s ease, border-color .4s ease, box-shadow .4s ease;
+          transition: border-color .4s ease, box-shadow .4s ease;
         }
-        .fn-step.is-on { opacity: 1; }
         .fn-step.is-live { border-color: var(--brand); box-shadow: var(--shadow-orange); }
         .fn-head { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; }
         .fn-num {
@@ -115,7 +116,11 @@ export default function FunnelMock() {
           margin-left: auto; font-size: 11px; font-weight: 600; color: var(--brand-600);
           background: var(--brand-tint); border-radius: 99px; padding: 3px 9px; white-space: nowrap;
         }
-        .fn-signals { display: flex; flex-direction: column; gap: 7px; }
+        .fn-tests { display: flex; flex-direction: column; gap: 7px; }
+        .fn-prompt { border: 1px solid var(--brand-200); background: var(--brand-tint); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; color: var(--ink); }
+        .fn-prompt span { display: block; font-size: 11px; font-weight: 600; color: var(--ink-3); margin-bottom: 2px; }
+        .fn-sig.is-won { border-color: var(--brand); }
+        .fn-won { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--brand-600); }
         .fn-sig {
           background: var(--surface-soft); border: 1px solid var(--line); border-radius: 10px;
           padding: 8px 10px; display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px;

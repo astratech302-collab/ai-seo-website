@@ -6,7 +6,7 @@ import StoreUrlForm from "@/components/hero/StoreUrlForm";
 import { TAGLINE } from "@/config/site";
 
 const SUB =
-  "Geobuild reads each shopper's intent as it happens, sorts your collections one to one for that session, and matches the right audience to the right landing page on your Shopify store.";
+  "Geobuild matches each ad audience to the right landing page, sorts your collections one to one for each session, and lets you A/B test changes with a simple prompt, on your Shopify store.";
 
 /** Landing-page hero: a rounded sky panel that sits under the header. */
 export default function HeroCro() {

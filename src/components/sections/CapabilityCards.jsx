@@ -8,21 +8,6 @@ import { sortForNeed } from "@/lib/collectionSort";
 import { track } from "@/lib/track";
 
 // Illustrative mini mockups (fictional store).
-function IntentCard() {
-  const rows = [["Searched", "laptop backpack"], ["Filtered", "fits 15″"], ["Came from", "Instagram ad"]];
-  return (
-    <div className="cap-mock">
-      <span className="cap-mock-title">This session</span>
-      {rows.map(([label, value], i) => (
-        <div className="cap-row" key={label} style={{ "--d": `${0.35 + i * 0.15}s` }}>
-          <span>{label}</span>
-          <b>{value}</b>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function SortCard() {
   const top = sortForNeed(PRODUCTS, NEEDS[0]).slice(0, 3);
   return (
@@ -54,7 +39,22 @@ function AdsCard() {
   );
 }
 
-const MOCKS = { intent: IntentCard, sort: SortCard, ads: AdsCard };
+function ExperimentCard() {
+  const rows = [["Original", "3.1%"], ["Version B", "3.6%"], ["Winner", "Version B"]];
+  return (
+    <div className="cap-mock">
+      <span className="cap-mock-title">A/B test · Product page</span>
+      {rows.map(([label, value], i) => (
+        <div className="cap-row" key={label} style={{ "--d": `${0.35 + i * 0.15}s` }}>
+          <span>{label}</span>
+          <b>{value}</b>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const MOCKS = { ads: AdsCard, sort: SortCard, experiments: ExperimentCard };
 
 export default function CapabilityCards() {
   return (

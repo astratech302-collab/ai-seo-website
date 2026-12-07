@@ -7,6 +7,7 @@
 - [Home](https://geobuild.in/): Overview of Geobuild's self-improving storefronts for Shopify
 - [Onsite Discovery](https://geobuild.in/products/onsite-discovery): 1:1 session sort: collection pages re-ordered for each shopper from real-time intent, needs and use cases
 - [Ad-to-Landing Pages](https://geobuild.in/products/ad-to-landing-pages): A personalized landing page for every ad and channel you run
+- [Experimentation](https://geobuild.in/products/experiments): Change your store with a prompt and A/B test it, no developer needed
 - [AI Visibility](https://geobuild.in/products/ai-visibility): Getting Shopify stores recommended in AI answers
 - [Catalog Enrichment](https://geobuild.in/products/catalog-enrichment): Turning Shopify product data into machine-readable information that AI agents can read
 - [Pricing](https://geobuild.in/pricing): Plans and pricing

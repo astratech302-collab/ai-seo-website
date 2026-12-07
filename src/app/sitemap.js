@@ -4,6 +4,7 @@ import { SERVICES } from "@/data/services";
 import { getAllPosts } from "@/data/blog";
 import { ADS_PATH } from "@/data/cro";
 import { ONSITE_PATH } from "@/data/onsite";
+import { EXPERIMENTS_PATH } from "@/data/experiments";
 import { GROWTH_PRODUCTS } from "@/data/growth";
 import { CASE_STUDIES, CASE_STUDIES_PATH, caseStudyHref } from "@/data/caseStudies";
 
@@ -19,6 +20,7 @@ export default async function sitemap() {
     { path: ONSITE_PATH, changeFrequency: "monthly", priority: 0.8 },
     ...GROWTH_PRODUCTS.map((p) => ({ path: p.path, changeFrequency: "monthly", priority: 0.8 })),
     { path: ADS_PATH, changeFrequency: "monthly", priority: 0.8 },
+    { path: EXPERIMENTS_PATH, changeFrequency: "monthly", priority: 0.8 },
     { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
     { path: "/terms-and-conditions", changeFrequency: "yearly", priority: 0.3 },
   ];

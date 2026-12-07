@@ -4,6 +4,7 @@ import { AGENTS } from "@/data/agents";
 import { SERVICES } from "@/data/services";
 import { ADS_NAV } from "@/data/cro";
 import { ONSITE_NAV } from "@/data/onsite";
+import { EXPERIMENTS_NAV } from "@/data/experiments";
 import { GROWTH_PRODUCTS } from "@/data/growth";
 import { CASE_STUDIES_PATH } from "@/data/caseStudies";
 
@@ -44,6 +45,7 @@ export const PROMO = {
 export const PRODUCT_LINKS = [
   { ...ONSITE_NAV, key: "onsite_discovery" },
   { ...ADS_NAV, key: "ad_to_landing" },
+  { ...EXPERIMENTS_NAV, key: "experiments" },
   ...GROWTH_PRODUCTS.map((p) => ({ key: p.key, name: p.data.name, short: p.data.short, href: p.path })),
 ];
 

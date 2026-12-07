@@ -15,12 +15,13 @@ import CloudSky from "@/components/hero/CloudSky";
  *  - mockup: optional React node — the simple "How it works" explainer visual
  *  - showcase: optional React node — a full per-feature zigzag; when present it
  *    REPLACES the how + feature-card sections (used by agents with built mockups)
+ *  - wideMedia: give the hero media slightly more room than the copy (desktop only)
  *  - related: { heading, hrefBase, items: [{ slug, name, short }] }
  *
  * The How it works / feature-card / Why it matters sections render only when the
  * matching data is present, so service pages (data-only, no mockup) stay unchanged.
  */
-export default function DetailPage({ kind, data, icon, mockup, showcase, heroMedia, related }) {
+export default function DetailPage({ kind, data, icon, mockup, showcase, heroMedia, wideMedia, related }) {
   const features = data.features?.length ? data.features : null;
 
   return (
@@ -30,7 +31,7 @@ export default function DetailPage({ kind, data, icon, mockup, showcase, heroMed
       <section className="sky-panel" style={{ marginBottom: 40 }}>
         <CloudSky />
         <div className="wrap" style={{ paddingTop: "clamp(44px, 5vw, 76px)", paddingBottom: 64 }}>
-          <div className={`detail-hero${heroMedia ? " has-media" : ""}`}>
+          <div className={`detail-hero${heroMedia ? " has-media" : ""}${wideMedia ? " is-wide" : ""}`}>
             <div className="detail-hero-copy">
           {!data.tagline && (
             <Reveal>
@@ -376,6 +377,9 @@ export default function DetailPage({ kind, data, icon, mockup, showcase, heroMed
         }
         .detail-hero.has-media .detail-hero-copy { max-width: none; }
         .detail-hero-media { min-width: 0; }
+        @media (min-width: 1100px) {
+          .detail-hero.has-media.is-wide { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); gap: 48px; }
+        }
         @media (max-width: 900px) {
           .detail-hero.has-media { grid-template-columns: 1fr; gap: 40px; }
         }
