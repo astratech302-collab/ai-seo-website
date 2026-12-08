@@ -1,4 +1,5 @@
 import { API_URL } from "@/config/site";
+import { notifyLead } from "@/lib/slack";
 
 // Same-origin proxy for the inbound-lead endpoint.
 // The browser can't POST to api.geobuild.in directly: the API's CORS allowlist
@@ -28,5 +29,6 @@ export async function POST(request) {
   }
 
   const data = await upstream.json().catch(() => ({}));
+  if (upstream.ok) await notifyLead(body);
   return Response.json(data, { status: upstream.status });
 }
