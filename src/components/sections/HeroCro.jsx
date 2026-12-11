@@ -14,23 +14,19 @@ export default function HeroCro() {
     <section id="top" className="sky-hero">
       <CloudSky />
       <div className="wrap sky-hero-inner">
-        <Reveal style={{ display: "inline-block", marginBottom: 24 }}>
+        <div style={{ display: "inline-block", marginBottom: 24 }}>
           <span className="tag-pill">{TAGLINE}</span>
-        </Reveal>
-        <Reveal delay={40}>
-          <h1 className="sky-title">
-            Self-improving
-            <br />
-            storefronts.
-          </h1>
-        </Reveal>
-        <Reveal delay={120}>
-          <p className="sky-sub">{SUB}</p>
-        </Reveal>
-        <Reveal delay={200} style={{ marginTop: 34 }}>
+        </div>
+        <h1 className="sky-title">
+          Self-improving
+          <br />
+          storefronts.
+        </h1>
+        <p className="sky-sub">{SUB}</p>
+        <div style={{ marginTop: 34 }}>
           <StoreUrlForm />
-        </Reveal>
-        <Reveal delay={260} className="sky-window">
+        </div>
+        <Reveal delay={200} className="sky-window">
           <BrowserWindow url="yourstore.com" title="A live visit, personalized as it happens">
             <FunnelMock />
           </BrowserWindow>

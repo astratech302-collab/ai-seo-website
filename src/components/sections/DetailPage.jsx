@@ -34,113 +34,101 @@ export default function DetailPage({ kind, data, icon, mockup, showcase, heroMed
           <div className={`detail-hero${heroMedia ? " has-media" : ""}${wideMedia ? " is-wide" : ""}`}>
             <div className="detail-hero-copy">
           {!data.tagline && (
-            <Reveal>
-              <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 22 }}>
-                {icon != null && (
-                  <span
-                    aria-hidden
-                    style={{
-                      width: 52,
-                      height: 52,
-                      borderRadius: 14,
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      fontSize: 26,
-                      color: "var(--brand-600)",
-                      background: "var(--brand-tint)",
-                      border: "1px solid var(--line)",
-                    }}
-                  >
-                    {icon}
-                  </span>
-                )}
-                <span className="eyebrow">
-                  {kind}
-                  {data.role ? ` · ${data.role}` : ""}
-                </span>
-              </div>
-            </Reveal>
-          )}
-          {data.tagline && (
-            <Reveal delay={40}>
-              <div style={{ marginBottom: 18 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 22 }}>
+              {icon != null && (
                 <span
-                  className="mono"
+                  aria-hidden
                   style={{
+                    width: 52,
+                    height: 52,
+                    borderRadius: 14,
                     display: "inline-flex",
                     alignItems: "center",
-                    gap: 7,
-                    fontSize: 12.5,
-                    fontWeight: 500,
-                    letterSpacing: "0.04em",
+                    justifyContent: "center",
+                    fontSize: 26,
                     color: "var(--brand-600)",
                     background: "var(--brand-tint)",
-                    border: "1px solid var(--brand-200)",
-                    borderRadius: 999,
-                    padding: "6px 13px",
+                    border: "1px solid var(--line)",
                   }}
                 >
-                  <span
-                    aria-hidden
-                    style={{
-                      width: 6,
-                      height: 6,
-                      borderRadius: 999,
-                      background: "var(--brand)",
-                    }}
-                  />
-                  {data.tagline}
+                  {icon}
                 </span>
-              </div>
-            </Reveal>
-          )}
-          <Reveal delay={60}>
-            <h1
-              className="h-tight"
-              style={{ fontSize: "clamp(34px, 5vw, 58px)", letterSpacing: "-0.025em" }}
-            >
-              {data.name}
-            </h1>
-          </Reveal>
-          <Reveal delay={120}>
-            <p
-              style={{
-                fontSize: "clamp(18px, 2.2vw, 22px)",
-                color: "var(--ink)",
-                marginTop: 18,
-                fontWeight: 500,
-                lineHeight: 1.4,
-                maxWidth: 620,
-              }}
-            >
-              {data.short}
-            </p>
-          </Reveal>
-          <Reveal delay={160}>
-            <p
-              style={{
-                fontSize: 17,
-                color: "var(--ink)",
-                opacity: 0.78,
-                marginTop: 18,
-                lineHeight: 1.6,
-                maxWidth: 640,
-              }}
-            >
-              {data.desc}
-            </p>
-          </Reveal>
-          <Reveal delay={220}>
-            <div style={{ display: "flex", gap: 12, marginTop: 30, flexWrap: "wrap" }}>
-              <BookDemoButton />
-              {AI_SEO_ENABLED && (
-                <Link href="/pricing" className="btn btn-ghost">
-                  See pricing
-                </Link>
               )}
+              <span className="eyebrow">
+                {kind}
+                {data.role ? ` · ${data.role}` : ""}
+              </span>
             </div>
-          </Reveal>
+          )}
+          {data.tagline && (
+            <div style={{ marginBottom: 18 }}>
+              <span
+                className="mono"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 7,
+                  fontSize: 12.5,
+                  fontWeight: 500,
+                  letterSpacing: "0.04em",
+                  color: "var(--brand-600)",
+                  background: "var(--brand-tint)",
+                  border: "1px solid var(--brand-200)",
+                  borderRadius: 999,
+                  padding: "6px 13px",
+                }}
+              >
+                <span
+                  aria-hidden
+                  style={{
+                    width: 6,
+                    height: 6,
+                    borderRadius: 999,
+                    background: "var(--brand)",
+                  }}
+                />
+                {data.tagline}
+              </span>
+            </div>
+          )}
+          <h1
+            className="h-tight"
+            style={{ fontSize: "clamp(34px, 5vw, 58px)", letterSpacing: "-0.025em" }}
+          >
+            {data.name}
+          </h1>
+          <p
+            style={{
+              fontSize: "clamp(18px, 2.2vw, 22px)",
+              color: "var(--ink)",
+              marginTop: 18,
+              fontWeight: 500,
+              lineHeight: 1.4,
+              maxWidth: 620,
+            }}
+          >
+            {data.short}
+          </p>
+          <p
+            style={{
+              fontSize: 17,
+              color: "var(--ink)",
+              opacity: 0.78,
+              marginTop: 18,
+              lineHeight: 1.6,
+              maxWidth: 640,
+            }}
+          >
+            {data.desc}
+          </p>
+          <div style={{ display: "flex", gap: 12, marginTop: 30, flexWrap: "wrap" }}>
+            <BookDemoButton />
+            {AI_SEO_ENABLED && (
+              <Link href="/pricing" className="btn btn-ghost">
+                See pricing
+              </Link>
+            )}
+          </div>
             </div>
             {heroMedia && (
               <div className="detail-hero-media">

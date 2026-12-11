@@ -10,7 +10,7 @@ import Footer from "@/components/layout/Footer";
 import JsonLd from "@/components/seo/JsonLd";
 import ScrollToTop from "@/components/util/ScrollToTop";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
-import { SITE_URL, AI_SEO_ENABLED, ORG_DESCRIPTION, GEOBUILD_SCRIPT_URL } from "@/config/site";
+import { SITE_URL, AI_SEO_ENABLED, ORG_NAME, ORG_DESCRIPTION, GEOBUILD_SCRIPT_URL } from "@/config/site";
 
 const geist = Geist({
   variable: "--font-sans",
@@ -35,6 +35,15 @@ export const metadata = {
     ? "Geobuild runs GEO and SEO with a team of AI agents — and a human strategist who makes the final call. Get cited on ChatGPT, Claude, Gemini and Perplexity."
     : ORG_DESCRIPTION,
   alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: ORG_NAME,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@geobuildai",
+  },
 };
 
 export default function RootLayout({ children }) {
