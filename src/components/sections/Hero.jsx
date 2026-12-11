@@ -66,7 +66,7 @@ export default function Hero() {
     <section id="top" className="hero-section" style={{ position: "relative" }}>
       <GlowBg />
       <div className="wrap" style={{ position: "relative", zIndex: 1 }}>
-        <Reveal style={{ display: "inline-block", marginBottom: 26 }}>
+        <div style={{ display: "inline-block", marginBottom: 26 }}>
           <span
             className="tag-pill"
             style={{
@@ -79,7 +79,7 @@ export default function Hero() {
             <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--brand)" }} />
             Agent-run GEO · SEO
           </span>
-        </Reveal>
+        </div>
 
         <div
           className="hero-grid"
@@ -91,39 +91,33 @@ export default function Hero() {
           }}
         >
           <div>
-            <Reveal delay={40}>
-              <h1 style={{ fontSize: "clamp(40px, 5.4vw, 70px)", fontWeight: 600, lineHeight: 1.02 }}>
-                Be the brand <TypedEngine /> <span>recommends</span>.
-              </h1>
-            </Reveal>
-            <Reveal delay={120}>
-              <p
-                style={{
-                  fontSize: 18.5,
-                  color: "var(--ink-2)",
-                  maxWidth: 520,
-                  marginTop: 22,
-                  lineHeight: 1.55,
-                }}
+            <h1 style={{ fontSize: "clamp(40px, 5.4vw, 70px)", fontWeight: 600, lineHeight: 1.02 }}>
+              Be the brand <TypedEngine /> <span>recommends</span>.
+            </h1>
+            <p
+              style={{
+                fontSize: 18.5,
+                color: "var(--ink-2)",
+                maxWidth: 520,
+                marginTop: 22,
+                lineHeight: 1.55,
+              }}
+            >
+              {SUB}
+            </p>
+            <div style={{ marginTop: 30, display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <BookDemoButton
+                className="btn btn-primary"
+                style={{ padding: "15px 26px", fontSize: 15.5 }}
+              />
+              <a
+                href="#system"
+                className="btn btn-ghost"
+                style={{ padding: "15px 24px", fontSize: 15.5 }}
               >
-                {SUB}
-              </p>
-            </Reveal>
-            <Reveal delay={200} style={{ marginTop: 30 }}>
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                <BookDemoButton
-                  className="btn btn-primary"
-                  style={{ padding: "15px 26px", fontSize: 15.5 }}
-                />
-                <a
-                  href="#system"
-                  className="btn btn-ghost"
-                  style={{ padding: "15px 24px", fontSize: 15.5 }}
-                >
-                  See how it works
-                </a>
-              </div>
-            </Reveal>
+                See how it works
+              </a>
+            </div>
           </div>
           <Reveal delay={160}>
             <AnswerMock />

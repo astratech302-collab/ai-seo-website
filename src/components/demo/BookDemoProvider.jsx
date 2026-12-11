@@ -1,21 +1,31 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
-import CalendlyModal from "@/components/demo/CalendlyModal";
+import dynamic from "next/dynamic";
+import { createContext, useContext, useMemo, useState } from "react";
+
+// Lazy-load the Calendly modal (and its Radix Dialog + external stylesheet)
+// only after a user opens "Book a demo".
+const CalendlyModal = dynamic(() => import("@/components/demo/CalendlyModal"), {
+  ssr: false,
+});
 
 const BookDemoContext = createContext(null);
 
 /**
- * Wraps the app and mounts a single Calendly modal. Any descendant can call
- * `useBookDemo().openDemo()` (e.g. the BookDemoButton) to open it.
+ * Wraps the app and mounts a single Calendly modal on first open. Any
+ * descendant can call `useBookDemo().openDemo()` (e.g. BookDemoButton).
  */
 export function BookDemoProvider({ children }) {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   const value = useMemo(
     () => ({
       open,
-      openDemo: () => setOpen(true),
+      openDemo: () => {
+        setMounted(true);
+        setOpen(true);
+      },
       closeDemo: () => setOpen(false),
     }),
     [open]
@@ -24,7 +34,7 @@ export function BookDemoProvider({ children }) {
   return (
     <BookDemoContext.Provider value={value}>
       {children}
-      <CalendlyModal open={open} onOpenChange={setOpen} />
+      {mounted && <CalendlyModal open={open} onOpenChange={setOpen} />}
     </BookDemoContext.Provider>
   );
 }

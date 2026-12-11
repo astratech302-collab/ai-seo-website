@@ -1,6 +1,7 @@
 // Realistic-looking ad creatives (Google Ads, Google Shopping, Instagram, YouTube)
 // and a photo-based store page, used inside the CRO / Ad-to-Landing mockups.
 // Brand + store are fictional; platform logos identify the channel only.
+import Image from "next/image";
 import { DEMO_IMG, DEMO_STORE } from "@/data/demoAssets";
 
 const SANS = '-apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
@@ -196,8 +197,7 @@ function GoogleShoppingAd({ ad }) {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
         {[0, 1].map((i) => (
           <div key={i} style={{ border: "1px solid #dfe1e5", borderRadius: 10, overflow: "hidden", opacity: i ? 0.55 : 1 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={DEMO_IMG.product} alt={i ? "" : `${DEMO_STORE.product} product listing`} width={200} height={200} style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover", objectPosition: i ? "30% 70%" : "center 62%", display: "block" }} />
+            <Image src={DEMO_IMG.product} alt={i ? "" : `${DEMO_STORE.product} product listing`} width={200} height={200} sizes="200px" loading="lazy" style={{ width: "100%", height: "auto", aspectRatio: "1 / 1", objectFit: "cover", objectPosition: i ? "30% 70%" : "center 62%", display: "block" }} />
             <div style={{ padding: "8px 10px 10px" }}>
               <div style={{ fontSize: 15, fontWeight: 700, color: "#202124" }}>{ad.price}</div>
               <div style={{ fontSize: 12.5, color: "#1a0dab", lineHeight: 1.3, marginTop: 2 }}>{ad.title}</div>
@@ -225,8 +225,7 @@ function InstagramAd({ ad, image, handle = "dewlab", sub = "Sponsored", overlay 
         <span style={{ marginLeft: "auto", fontSize: 18, letterSpacing: 1, color: "#262626" }} aria-hidden>···</span>
       </div>
       <div style={{ position: "relative" }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={image} alt={`${DEMO_STORE.product} ad creative`} width={380} height={380} style={{ width: "100%", aspectRatio: "4 / 4.4", objectFit: "cover", display: "block" }} />
+        <Image src={image} alt={`${DEMO_STORE.product} ad creative`} width={380} height={418} sizes="(max-width: 760px) 100vw, 380px" loading="lazy" style={{ width: "100%", height: "auto", aspectRatio: "4 / 4.4", objectFit: "cover", display: "block" }} />
         {overlay && (
           <div style={{ position: "absolute", left: 12, right: 12, bottom: 12, background: "rgba(255,255,255,0.92)", borderRadius: 10, padding: "10px 12px", fontSize: 15, fontWeight: 700, color: "#111", lineHeight: 1.25 }}>
             {overlay}
@@ -249,8 +248,7 @@ function YouTubeAd({ ad }) {
   return (
     <div style={{ ...frame, fontFamily: "Roboto, Arial, sans-serif" }}>
       <div style={{ position: "relative", background: "#000" }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={DEMO_IMG.howto} alt={`${DEMO_STORE.product} video ad`} width={380} height={214} style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", objectPosition: "center 45%", display: "block" }} />
+        <Image src={DEMO_IMG.howto} alt={`${DEMO_STORE.product} video ad`} width={380} height={214} sizes="(max-width: 760px) 100vw, 380px" loading="lazy" style={{ width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover", objectPosition: "center 45%", display: "block" }} />
         <span style={{ position: "absolute", left: 10, bottom: 18, background: "rgba(0,0,0,.7)", color: "#fff", fontSize: 11, padding: "3px 7px", borderRadius: 4 }}>Ad · 0:12</span>
         <span style={{ position: "absolute", right: 10, bottom: 18, background: "rgba(0,0,0,.75)", color: "#fff", fontSize: 12, fontWeight: 500, padding: "7px 12px", borderRadius: 3 }}>Skip ▸|</span>
         <span style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 3, background: "rgba(255,255,255,.3)" }}>
@@ -272,8 +270,7 @@ function YouTubeAd({ ad }) {
 function TikTokAd({ ad }) {
   return (
     <div style={{ ...frame, background: "#000", border: "1px solid #222", maxWidth: 300, margin: "0 auto", position: "relative" }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={DEMO_IMG.routine} alt={`${DEMO_STORE.product} TikTok ad`} width={300} height={420} style={{ width: "100%", aspectRatio: "9 / 13", objectFit: "cover", objectPosition: "center 30%", display: "block", opacity: 0.95 }} />
+      <Image src={DEMO_IMG.routine} alt={`${DEMO_STORE.product} TikTok ad`} width={300} height={433} sizes="300px" loading="lazy" style={{ width: "100%", height: "auto", aspectRatio: "9 / 13", objectFit: "cover", objectPosition: "center 30%", display: "block", opacity: 0.95 }} />
       <div aria-hidden style={{ position: "absolute", right: 10, bottom: 92, display: "flex", flexDirection: "column", alignItems: "center", gap: 14, color: "#fff", fontSize: 11 }}>
         <span style={{ width: 34, height: 34, borderRadius: 99, background: "#fff", color: "#111", fontWeight: 800, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>D</span>
         <span>♥<br />Like</span>
@@ -323,8 +320,7 @@ export function StorePage({ image = DEMO_IMG.product, imagePos = "center 60%", h
         <span style={{ fontSize: 12, color: "#737373" }} aria-hidden>🛒 0</span>
       </div>
       {banner && <div style={{ background: "var(--brand-tint)", color: "var(--brand-600)", fontSize: 11.5, fontWeight: 600, padding: "6px 14px", textAlign: "center" }}>{banner}</div>}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={image} alt={`${headline} product photo`} width={360} height={300} style={{ width: "100%", height: compact ? 120 : 190, objectFit: "cover", objectPosition: imagePos, display: "block" }} />
+      <Image src={image} alt={`${headline} product photo`} width={360} height={300} sizes="(max-width: 760px) 100vw, 360px" loading="lazy" style={{ width: "100%", height: compact ? 120 : 190, objectFit: "cover", objectPosition: imagePos, display: "block" }} />
       <div style={{ padding: "12px 14px 14px" }}>
         <div style={{ fontSize: 17, fontWeight: 700, letterSpacing: "-0.01em", lineHeight: 1.2 }}>{headline}</div>
         {sub && <div style={{ fontSize: 12.5, color: "#555", marginTop: 4, lineHeight: 1.4 }}>{sub}</div>}

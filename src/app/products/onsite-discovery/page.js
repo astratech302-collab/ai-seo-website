@@ -34,24 +34,20 @@ export default function OnsiteDiscoveryPage() {
       <section className="sky-panel od-hero">
         <CloudSky />
         <div className="wrap" style={{ textAlign: "center" }}>
-          <Reveal>
+          <div>
             <span className="tag-pill">
               {ONSITE_PRODUCT.name} · {ONSITE_PRODUCT.tagline}
             </span>
-          </Reveal>
-          <Reveal delay={60}>
-            <h1 className="od-title">{ONSITE_PRODUCT.headline}</h1>
-          </Reveal>
-          <Reveal delay={120}>
-            <p className="od-sub">{ONSITE_PRODUCT.desc}</p>
-          </Reveal>
-          <Reveal delay={180} style={{ marginTop: 30 }}>
+          </div>
+          <h1 className="od-title">{ONSITE_PRODUCT.headline}</h1>
+          <p className="od-sub">{ONSITE_PRODUCT.desc}</p>
+          <div style={{ marginTop: 30 }}>
             <BookDemoButton
               event="button_clicked/book_demo_hero_onsite_discovery"
               className="btn btn-primary"
               style={{ padding: "16px 30px", fontSize: 17 }}
             />
-          </Reveal>
+          </div>
         </div>
       </section>
 
